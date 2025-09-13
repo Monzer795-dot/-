@@ -1,0 +1,151 @@
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Tahoma, Arial, sans-serif;
+  direction: rtl;
+  display: flex;
+  flex-direction: column;     /* هيدر + ناف + هيرو */
+  min-height: 100vh;          /* طول لا يقل عن ارتفاع النافذة */
+  background: #cfcfcf;        /* خارج اللوح */
+}
+
+/* ========== الهيدر الأزرق ========== */
+.header {
+  background-color: #004080;
+  /* background: linear-gradient(180deg, #6ea6e0 0%, #518fcf 60%, #3f78b9 100%); */
+  color: #fff;
+  border-bottom: 1px solid rgba(0,0,0,.2);
+  width: 100%;
+}
+
+/* صف العنوان: النص يمين والشعار يسار — عرض كامل */
+.header-inner {
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.title { text-align: right; line-height: 1.2; }
+.site-title   { font-size: 24px; font-weight: 700; margin: 0; }
+.site-subtitle{ font-size: 18px; font-weight: 700; margin: 10px 0 0; }
+
+.brand {
+  height: 150px;  width: 300px; object-fit: contain;
+}
+
+/* ========== القائمة العلوية ========== */
+.topnav {
+ 
+  background: #a4a4a5;
+  border-top: 1px solid #bdbdbd;
+  border-bottom: 1px solid #bdbdbd;
+  width: 100%;
+  transition: top 0.3s;
+}
+.menu {
+  margin: 0;
+  padding: 0 8px;
+  list-style: none;
+  display: flex;
+  flex-direction: row-reverse; /* من اليمين لليسار */
+  gap: 0;
+}
+.menu li { 
+    position: relative; 
+    
+}
+.menu a {
+  display: block;
+  padding: 12px 18px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* لسان أزرق للبند النشط مع سهم يسار */
+.menu a.active {
+  background: #1e73be;
+  color: #fff;
+  position: relative;
+  border-radius: 20px 0 0 20px;
+  margin-left: 10px;
+  padding-left: 28px;
+}
+.menu a.active::after {
+  content: "";
+  position: absolute;
+  /* left: -14px; */
+  top: 0; bottom: 0; margin: auto 0;
+  width: 0; height: 0;
+  border-top: 18px solid transparent;
+  border-bottom: 18px solid transparent;
+  border-right: 14px solid #1e73be;
+}
+
+.hero {
+  flex: 1;                     /* تتمدّد لملء الارتفاع المتبقي */
+  width: 100%;
+  background: linear-gradient(180deg, #f0f0f0 0%, #d9d9d9 100%);
+  border-top: 1px solid #bdbdbd;
+  border-bottom: 1px solid #bdbdbd;
+  display: grid;
+  grid-template-columns: 1.1fr 1.4fr; /* يسار صورة — يمين نص */
+  align-items: center;
+  gap: 24px;
+  padding: clamp(16px, 4vw, 36px);
+}
+
+/* صورة التخرج — تكبر مع الشاشة وتبقى داخل الحدود */
+.hero-media {
+  display: flex; 
+  align-items: center;
+   justify-content: center;
+}
+.hero-media img {
+  width: min(90%, 520px);
+  height: auto;
+  
+}
+
+/* النص على اليمين */
+.hero-text { padding: 10px 10px 10px 0; }
+.hero-text h2 { 
+  margin: 0 0 14px;
+  font-size: clamp(22px, 3vw, 32px); 
+}
+.hero-text p  { 
+  margin: 0 0 14px; 
+  font-size: clamp(16px, 1.6vw, 20px);
+  line-height: 1.8; 
+}
+
+ /* تجاوبية للموبايل */
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;        
+    padding: 16px;
+  }
+  .hero-media img { width: 70%; max-width: 360px; }
+  .brand { height: 56px; }
+  .site-title { font-size: 20px; }
+}
+.card:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.card-img-top {
+  height: 200px;         /* كل الصور نفس الارتفاع */
+  object-fit: cover;     /* يملأ الصندوق مع قص الزائد */
+}
+/* إزالة أي خط تحت الروابط */
+.icon-footer {
+  text-decoration: none;
+  font-size: 1.6rem; /* حجم الأيقونات */
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
